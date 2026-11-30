@@ -1,0 +1,21 @@
+# Compile le projet et lance les tests automatiques à chaque push.
+# Résultat : onglet « Actions » du dépôt (et la petite pastille verte ou rouge à côté de chaque commit).
+# Ne pas modifier ce fichier.
+
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    name: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Compiler et lancer les tests
+        run: bash .github/scripts/verifier.sh

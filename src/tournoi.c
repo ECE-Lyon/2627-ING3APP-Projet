@@ -1,0 +1,69 @@
+/*
+ * tournoi.c — Fichier du BINÔME A (jours 4 et 5).
+ * Les tests sont dans tests/test_tournoi.c.
+ */
+#include <stdlib.h>
+#include "tournoi.h"
+#include "combat.h"
+
+/* ===================== TODO(etudiant) — Jour 4 — Binôme A =====================
+ * But       : préparer la liste de toutes les rencontres d'un tournoi où chaque
+ *             participant affronte chacun des autres UNE seule fois.
+ * Reçoit    : nbParticipants ; rencontres : tableau assez grand (MODIFIÉ).
+ * Effet     : remplit rencontres dans l'ordre suivant (exemple avec 4 participants) :
+ *                 0-1, 0-2, 0-3, 1-2, 1-3, 2-3
+ *             (indice1 < indice2, et vainqueur vaut -1 : pas encore joué).
+ * Renvoie   : le nombre de rencontres créées : nbParticipants x (nbParticipants - 1) / 2.
+ * Exemples  : 4 -> 6 rencontres ; 8 -> 28 ; 1 -> 0 ; 2 -> 1 (la rencontre 0-1).
+ * Pistes    : Deux boucles imbriquées. Où démarre la seconde ?
+ *             Il faut un troisième compteur : lequel, et à quoi sert-il ?
+ * Tests     : testPlanifierQuatre, testPlanifierToutesLesPaires, testPlanifierUnSeul,
+ *             testPlanifierHuit
+ * ============================================================================== */
+int planifierRencontres(int nbParticipants, Rencontre rencontres[]) {
+    (void)nbParticipants; (void)rencontres; /* à supprimer */
+    return 0;
+}
+
+/* ===================== TODO(etudiant) — Jour 4 — Binôme A =====================
+ * But       : jouer toutes les rencontres du tournoi, sans rien afficher.
+ * Reçoit    : participants (MODIFIÉS : PV, victoires...) ;
+ *             rencontres (MODIFIÉES : le champ vainqueur) ; nbRencontres.
+ * Effet     : pour chaque rencontre, dans l'ordre :
+ *             1. les deux combattants sont remis en forme (remettreEnForme) ;
+ *             2. ils combattent (sans affichage) ;
+ *             3. on note dans la rencontre l'INDICE du vainqueur, et on augmente
+ *                son nombre de victoires.
+ * Pistes    : combattre attend deux ADRESSES de combattants : comment obtenir l'adresse de
+ *             la case n° i d'un tableau ? combattre renvoie 1 ou 2 : comment en déduire
+ *             l'indice du vainqueur en une ligne ?
+ * Tests     : testTournoiToutesLesRencontresJouees, testTournoiTotalDesVictoires,
+ *             testTournoiVictoiresCoherentes
+ * ============================================================================== */
+void jouerTournoi(Combattant participants[], Rencontre rencontres[], int nbRencontres) {
+    (void)participants; (void)rencontres; (void)nbRencontres; /* à supprimer */
+}
+
+/* ===================== TODO(etudiant) — Jour 5 — Binôme A =====================
+ * But       : créer le tableau des rencontres du grand tournoi, dont la taille n'est connue
+ *             qu'à l'exécution (allocation dynamique).
+ * Reçoit    : nbParticipants ;
+ *             pNbRencontres : adresse d'un entier de l'appelant (MODIFIÉ), où l'on écrit
+ *             le nombre de rencontres créées.
+ * Effet     : calcule le nombre de rencontres, réserve le tableau avec malloc, puis le
+ *             remplit (votre fonction planifierRencontres fait ça très bien).
+ * Renvoie   : l'adresse du tableau. Si nbParticipants < 2 ou si malloc échoue : NULL, et
+ *             *pNbRencontres vaut 0. C'est l'APPELANT qui devra libérer ce tableau avec free.
+ * Exemples  : 1000 participants -> tableau de 499500 rencontres, *pNbRencontres = 499500
+ *             1 participant     -> NULL, *pNbRencontres = 0
+ * Pistes    : Lisez d'abord experiences/experience3_malloc.c.
+ *             planifierRencontres attend un « Rencontre rencontres[] » et vous avez un
+ *             « Rencontre * » : est-ce un problème ? Pourquoi ?
+ *             Pourquoi le nombre de rencontres passe-t-il par un pointeur, et pas par return ?
+ * Tests     : testCreerRencontresInvalide, testCreerRencontresRemplies,
+ *             testCreerRencontresBeaucoup
+ * ============================================================================== */
+Rencontre *creerRencontres(int nbParticipants, int *pNbRencontres) {
+    (void)nbParticipants; (void)pNbRencontres; /* à supprimer */
+    return NULL;
+}

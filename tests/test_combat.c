@@ -1,6 +1,7 @@
 /*
- * test_combat.c — Tests de src/combat.c (binôme A, jour 3).
- * Ces tests utilisent aussi les fonctions des jours 1 et 2 : elles doivent être terminées.
+ * test_combat.c — Tests de src/combat.c (A2, jours 2 et 3).
+ * Ces tests utilisent aussi des fonctions des jours précédents, écrites par d'autres :
+ * elles doivent être terminées et poussées (faites un pull).
  */
 #include <string.h>
 #include "mini_test.h"
@@ -20,6 +21,8 @@ static Combattant fabriquer(int pv, int pvMax, int attaque, int defense) {
     c.victoires = 0;
     return c;
 }
+
+/* ============================== Jour 2 ============================== */
 
 static void testTourAttaque(void) {
     Combattant acteur = fabriquer(100, 100, 20, 10);
@@ -57,6 +60,8 @@ static void testTourFinDeDefense(void) {
     jouerTour(&acteur, &cible, ACTION_ATTAQUE, 0);
     VERIFIER_EGAL_INT(acteur.enDefense, 0);
 }
+
+/* ============================== Jour 3 ============================== */
 
 static void testCombatSeTermine(void) {
     int i;
@@ -135,11 +140,12 @@ static void testCombatLimiteDeTours(void) {
 }
 
 int main(void) {
-    printf("--- Jour 3 ---\n");
+    printf("--- Jour 2 ---\n");
     LANCER_TEST(testTourAttaque);
     LANCER_TEST(testTourDefense);
     LANCER_TEST(testTourPotion);
     LANCER_TEST(testTourFinDeDefense);
+    printf("--- Jour 3 ---\n");
     LANCER_TEST(testCombatSeTermine);
     LANCER_TEST(testCombatVainqueurVivant);
     LANCER_TEST(testCombatChacunPeutGagner);

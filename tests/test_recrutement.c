@@ -1,5 +1,5 @@
 /*
- * test_recrutement.c — Tests de src/recrutement.c (binôme B, jours 3 et 5).
+ * test_recrutement.c — Tests de src/recrutement.c (A1, jours 3 et 5).
  */
 #include <stdlib.h>
 #include <string.h>

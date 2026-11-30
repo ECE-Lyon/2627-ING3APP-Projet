@@ -1,12 +1,12 @@
 /*
- * classement.c — Fichier du BINÔME B (jour 4).
+ * classement.c — Fichier de B2 (jour 2).
  * Les tests sont dans tests/test_classement.c.
  */
 #include <stdio.h>
 #include <string.h>
 #include "classement.h"
 
-/* ===================== TODO(etudiant) — Jour 4 — Binôme B =====================
+/* ===================== TODO(etudiant) — Jour 2 — B2 =====================
  * But       : trier les participants du meilleur au moins bon.
  * Reçoit    : participants (MODIFIÉ : les cases changent de place) ; nbParticipants.
  * Effet     : après l'appel, les participants sont rangés par nombre de victoires
@@ -17,27 +17,30 @@
  *             Comparer deux chaînes avec < ne compare pas les lettres : quelle fonction
  *             de string.h le fait ? Que renvoie-t-elle ?
  * Tests     : testTriVictoiresDecroissantes, testTriEgaliteAlphabetique, testTriDejaTrie,
- *             testTriUnSeul
- * ============================================================================== */
+ *             testTriUnSeul, testTriDeplaceLesStructuresEntieres
+ * ======================================================================== */
 void trierParVictoires(Combattant participants[], int nbParticipants) {
     (void)participants; (void)nbParticipants; /* à supprimer */
 }
 
-/* ===================== TODO(etudiant) — Jour 4 — Binôme B =====================
- * But       : afficher le classement (participants déjà triés), par exemple :
- *                 Rang  Nom             Victoires
- *                    1  Drathagon               6
- *                    2  Kazor                   5
- *                    2  Mibul                   5
- *                    4  Elrok                   3
- *             Deux combattants ex aequo ont le MÊME rang, et le suivant « saute » un rang.
- * Reçoit    : participants (triés) ; nbParticipants ;
- *             nbLignesMax : nombre maximum de lignes à afficher (au grand tournoi du jour 5,
- *             on n'affichera que les 10 premiers sur 2000).
- * Pistes    : Le rang d'un participant dépend du participant précédent : comment ?
- *             Combien de lignes afficher si nbParticipants < nbLignesMax ? (ternaire)
- * Tests     : aucun (affichage) : vérifiez avec le mode Tournoi du jeu.
- * ============================================================================== */
+/* ---------- Fourni : à savoir lire et expliquer ----------
+ * Affiche le classement de participants déjà triés, au plus nbLignesMax lignes :
+ *     Rang  Nom             Victoires
+ *        1  Drathagon               6
+ *        2  Kazor                   5
+ *        2  Mibul                   5
+ *        4  Elrok                   3
+ * Deux ex aequo ont le même rang, et le suivant « saute » un rang. */
 void afficherClassement(Combattant participants[], int nbParticipants, int nbLignesMax) {
-    (void)participants; (void)nbParticipants; (void)nbLignesMax; /* à supprimer */
+    int nbLignes = nbParticipants < nbLignesMax ? nbParticipants : nbLignesMax;
+    int rang = 1;
+    int i;
+
+    printf("Rang  Nom             Victoires\n");
+    for (i = 0; i < nbLignes; i++) {
+        if (i > 0 && participants[i].victoires != participants[i - 1].victoires) {
+            rang = i + 1;
+        }
+        printf("%4d  %-15s %9d\n", rang, participants[i].nom, participants[i].victoires);
+    }
 }

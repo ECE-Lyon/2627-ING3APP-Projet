@@ -1,7 +1,7 @@
 /*
  * main.c — Point d'entrée du jeu Arène.
  *
- * Fichier fourni, SAUF la fonction lancerGrandTournoi (jour 5, toute l'équipe).
+ * Fichier fourni : vous n'avez pas à le modifier, mais vous devez savoir l'expliquer.
  * Lisez-le dès le jour 1 : il montre dans quel ordre vos fonctions sont appelées.
  */
 #include <stdio.h>
@@ -14,7 +14,10 @@
 #include "recrutement.h"
 #include "tournoi.h"
 #include "classement.h"
+#include "finale.h"
+#include "annonce.h"
 
+Combattant combattantParDefaut(void);
 void lancerCombatRapide(void);
 void lancerTournoi(void);
 void lancerGrandTournoi(void);
@@ -53,10 +56,18 @@ int main(void) {
     return 0;
 }
 
+/* Un combattant « vide », qui sert de valeur de départ : tant que les fonctions qui créent les
+ * combattants ne sont pas écrites, le jeu affiche "?" au lieu de valeurs imprévisibles. */
+Combattant combattantParDefaut(void) {
+    Combattant combattant = {"?", 0, 1, 0, 0, 0, 0, 0, 0};   /* champs dans l'ordre de combattant.h */
+
+    return combattant;
+}
+
 /* Le joueur choisit le nom de son champion et affronte un adversaire tiré au hasard. */
 void lancerCombatRapide(void) {
-    Combattant joueur;
-    Combattant ennemi;
+    Combattant joueur = combattantParDefaut();
+    Combattant ennemi = combattantParDefaut();
     char nom[TAILLE_NOM];
     int resultat;
 
@@ -106,6 +117,7 @@ void lancerTournoi(void) {
 
     printf("\nLes participants :\n");
     for (i = 0; i < nbParticipants; i++) {
+        participants[i] = combattantParDefaut();
         creerCombattantAleatoire(&participants[i]);
         afficherCombattant(participants[i]);
     }
@@ -127,23 +139,76 @@ void lancerTournoi(void) {
     afficherClassement(participants, nbParticipants, nbParticipants);
 }
 
-/* ===================== TODO(etudiant) — Jour 5 — Toute l'équipe =====================
- * But       : un tournoi dont le nombre de participants est choisi par le joueur pendant
- *             l'exécution, entre 2 et NB_MAX_GRAND_TOURNOI (essayez 2000 !).
- * Étapes    : 1. demander le nombre de participants ;
- *             2. créer le tableau des participants (creerParticipants, binôme B) et celui des
- *                rencontres (creerRencontres, binôme A) ;
- *             3. si l'un des deux vaut NULL : afficher un message, libérer ce qui a été créé
- *                et quitter la fonction ;
- *             4. afficher le nombre de rencontres et la mémoire occupée par les deux tableaux,
- *                en kilo-octets (sizeof) ;
- *             5. jouer le tournoi, trier, afficher les 10 premiers du classement ;
- *             6. libérer les deux tableaux.
- * Pistes    : Comparez avec lancerTournoi juste au-dessus : qu'est-ce qui change, et pourquoi ?
- *             Que se passe-t-il si on oublie l'étape 6 et qu'on lance 50 grands tournois ?
- *             free(NULL) ne fait rien : est-ce utile à l'étape 3 ?
- * Tests     : aucun : lancez le mode 3 avec 5, puis 2000 participants.
- * ===================================================================================== */
+/* Grand tournoi : le nombre de participants est choisi PENDANT l'exécution, de 2 à
+ * NB_MAX_GRAND_TOURNOI. Les tableaux sont donc créés avec malloc (jour 5) et libérés avec free.
+ * Comparez avec lancerTournoi, juste au-dessus : qu'est-ce qui change, et pourquoi ? */
 void lancerGrandTournoi(void) {
-    printf("Le grand tournoi n'est pas encore programme (jour 5).\n");
+    Combattant *participants;
+    Rencontre *rencontres;
+    Combattant *finalistes;
+    Rencontre *rencontresFinale;
+    char *annonce;
+    int nbParticipants;
+    int nbRencontres = 0;
+    int nbRencontresFinale = 0;
+    int i;
+
+    printf("Combien de participants ?\n");
+    nbParticipants = lireEntier(NB_FINALISTES, NB_MAX_GRAND_TOURNOI);
+
+    /* 1. Les deux grands tableaux, de la taille choisie par le joueur. */
+    participants = creerParticipants(nbParticipants);
+    rencontres = creerRencontres(nbParticipants, &nbRencontres);
+    if (participants == NULL || rencontres == NULL) {
+        printf("Le grand tournoi n'est pas encore programme (jour 5), ou la memoire manque.\n");
+        free(participants);   /* free(NULL) ne fait rien : pas besoin de tester avant */
+        free(rencontres);
+        return;
+    }
+    printf("%d participants, %d rencontres : %d Ko reserves avec malloc.\n",
+           nbParticipants, nbRencontres,
+           (int)((nbParticipants * sizeof(Combattant) + nbRencontres * sizeof(Rencontre)) / 1024));
+    printf("Le tournoi commence (quelques secondes)...\n");
+
+    /* 2. Le tournoi, puis le classement des 10 premiers. */
+    jouerTournoi(participants, rencontres, nbRencontres);
+    trierParVictoires(participants, nbParticipants);
+    printf("\nLes 10 meilleurs :\n");
+    afficherClassement(participants, nbParticipants, 10);
+
+    /* 3. On garde une COPIE des meilleurs, puis on libère les grands tableaux devenus inutiles. */
+    finalistes = copierMeilleurs(participants, nbParticipants, NB_FINALISTES);
+    free(participants);
+    participants = NULL;
+    free(rencontres);
+    rencontres = NULL;
+    if (finalistes == NULL) {
+        printf("La finale n'est pas encore programmee (jour 5).\n");
+        return;
+    }
+
+    /* 4. La finale entre les NB_FINALISTES meilleurs, qui repartent de zéro victoire. */
+    rencontresFinale = creerRencontres(NB_FINALISTES, &nbRencontresFinale);
+    if (rencontresFinale == NULL) {
+        free(finalistes);
+        return;
+    }
+    for (i = 0; i < NB_FINALISTES; i++) {
+        finalistes[i].victoires = 0;
+    }
+    jouerTournoi(finalistes, rencontresFinale, nbRencontresFinale);
+    trierParVictoires(finalistes, NB_FINALISTES);
+    printf("\nLa finale :\n");
+    afficherClassement(finalistes, NB_FINALISTES, NB_FINALISTES);
+
+    /* 5. L'annonce du champion, dans une chaîne créée à la bonne taille. */
+    annonce = creerAnnonce(finalistes[0].nom);
+    if (annonce != NULL) {
+        printf("\n%s\n", annonce);
+    }
+
+    /* 6. Chaque malloc a son free. */
+    free(annonce);
+    free(finalistes);
+    free(rencontresFinale);
 }

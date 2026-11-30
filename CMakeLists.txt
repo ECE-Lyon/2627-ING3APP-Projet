@@ -30,7 +30,7 @@ foreach (FICHIER_TEST ${FICHIERS_TESTS})
 endforeach ()
 
 # ---------------------------------------------------------------------------
-# Les expériences du jour 5 : de petits programmes indépendants du jeu
+# Les expériences du jour 4 : de petits programmes indépendants du jeu
 # (configurations "experience1_pile", "experience2_adresse_locale", "experience3_malloc").
 # ---------------------------------------------------------------------------
 file(GLOB FICHIERS_EXPERIENCES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/experiences/*.c)

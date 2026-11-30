@@ -1,6 +1,6 @@
 /*
- * combattant.h — Le type Combattant et les fonctions qui le manipulent.
- * Fichier du BINÔME A (jours 1, 2 et 4).
+ * combattant.h — Le type Combattant, sa création et son affichage.
+ * Fichier de A1 (jours 1 et 2).
  */
 #ifndef COMBATTANT_H
 #define COMBATTANT_H
@@ -22,15 +22,11 @@ typedef struct {
 /* ---------- Jour 1 ---------- */
 void initialiserCombattant(Combattant *pCombattant, const char nom[], int pvMax, int attaque, int defense);
 int estVivant(Combattant combattant);
-void construireBarrePv(int pv, int pvMax, char barre[]);
-void afficherCombattant(Combattant combattant);
 
 /* ---------- Jour 2 ---------- */
-int subirDegats(Combattant *pCombattant, int degats);
-int attaquer(Combattant *pAttaquant, Combattant *pDefenseur);
-int boirePotion(Combattant *pCombattant);
+void construireBarrePv(int pv, int pvMax, char barre[]);
 
-/* ---------- Jour 4 ---------- */
-void remettreEnForme(Combattant *pCombattant);
+/* ---------- Fourni ---------- */
+void afficherCombattant(Combattant combattant);
 
 #endif

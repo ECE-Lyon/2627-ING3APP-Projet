@@ -9,7 +9,7 @@
 2. [Une fois pour toutes : votre identité](#2-une-fois-pour-toutes--votre-identité)
 3. [Le cycle d'une séance](#3-le-cycle-dune-séance)
 4. [Push refusé : rien de grave](#4-push-refusé--rien-de-grave)
-5. [Programmer à deux : le relais et le co-auteur](#5-programmer-à-deux--le-relais-et-le-co-auteur)
+5. [Travailler sans être connectés en même temps](#5-travailler-sans-être-connectés-en-même-temps)
 6. [Résoudre un conflit](#6-résoudre-un-conflit)
 7. [Lire les résultats des tests sur GitHub](#7-lire-les-résultats-des-tests-sur-github)
 8. [Antisèche en ligne de commande](#8-antisèche-en-ligne-de-commande)
@@ -24,7 +24,7 @@
 | **Commit** | `Ctrl+K` | Enregistre une « photo » de vos modifications, avec un message et **votre nom comme auteur**. |
 | **Push** | `Ctrl+Shift+K` | Envoie vos commits sur GitHub. |
 
-Dans ce projet, **tout le monde travaille sur la branche `main`**. C'est possible parce que chaque binôme a ses propres fichiers : deux personnes ne modifient presque jamais les mêmes lignes.
+Dans ce projet, **tout le monde travaille sur la branche `main`**. C'est possible parce que chacun a ses propres fichiers : deux personnes ne modifient jamais les mêmes lignes.
 
 ## 2. Une fois pour toutes : votre identité
 
@@ -48,12 +48,12 @@ git config --global user.email "adresse@utilisee-sur-github.com"
 
 ## 3. Le cycle d'une séance
 
-1. **En arrivant : *pull*** (`Ctrl+T`). Toujours, avant d'écrire la moindre ligne.
+1. **En arrivant : *pull*** (`Ctrl+T`). Toujours, avant d'écrire la moindre ligne : vous récupérez les fonctions poussées par les autres depuis votre dernière séance.
 2. **Une fonction terminée et ses tests verts : *commit*** (`Ctrl+K`), avec un message clair :
    - ✅ `Ajouter tirerEntre et tirerPourcentage (tests du jour 1 verts)`
    - ❌ `modif`, `ça marche`, `aaaa`
-3. **À chaque relais (toutes les 25 min) et en fin de séance : *push*** (`Ctrl+Shift+K`), même si ce n'est pas fini. Votre travail est alors sauvegardé et visible par l'équipe.
-4. Ne commitez **que vos fichiers** : décochez tout fichier de l'autre binôme que vous auriez modifié par erreur.
+3. **En fin de séance : *push*** (`Ctrl+Shift+K`), même si ce n'est pas fini (le code doit au moins compiler). Votre travail est alors sauvegardé et les autres peuvent s'en servir.
+4. Ne commitez **que vos fichiers** : si vous avez modifié par erreur le fichier d'un autre (ou `main.c` pour un essai), décochez-le.
 
 ## 4. Push refusé : rien de grave
 
@@ -63,32 +63,24 @@ Si CLion affiche *Push rejected* ou *fetch first*, c'est que quelqu'un a poussé
 2. Git fusionne ses commits et les vôtres. Comme vous n'avez pas modifié les mêmes fichiers, cela se fait tout seul.
 3. Poussez à nouveau.
 
-## 5. Programmer à deux : le relais et le co-auteur
+## 5. Travailler sans être connectés en même temps
 
-### Le relais
+### Voir ce que les autres ont fait
 
-Le pilote code **sur son propre ordinateur**. Toutes les 25 minutes :
+- Dans CLion : onglet **Git** (`Alt+9`), puis **Log** : la liste des commits, avec leur auteur. Cliquez sur un commit pour voir les lignes ajoutées.
+- Sur GitHub : **Commits** (au-dessus de la liste des fichiers).
 
-1. **Pilote :** commit + *push*, même si la fonction n'est pas terminée (le code doit au moins compiler).
-2. **Copilote :** *pull* sur son ordinateur. Il retrouve exactement le même code… et devient pilote.
+### Poser une question sur le code d'un coéquipier
 
-Pendant ce temps, le copilote ne reste pas inactif : il relit, il pose des questions, il garde la fiche du jour ouverte.
+Sur GitHub, ouvrez le commit concerné, survolez une ligne et cliquez sur le **+** bleu qui apparaît : vous laissez un commentaire **sur cette ligne précise**. Commencez par `@login` (son login GitHub) pour qu'il reçoive une notification. Par exemple :
 
-### Le co-auteur
+> @kazor-dev Ligne 42 : si `pv` vaut 1, est-ce que la barre affiche bien un `#` ?
 
-Le copilote a participé au code : il peut être crédité dans le commit. Ajoutez à la fin du message de commit, **après une ligne vide** :
-
-```
-Ajouter subirDegats (tests du jour 2 verts)
-
-Co-authored-by: Prénom Nom <adresse-du-copilote@utilisee-sur-github.com>
-```
-
-GitHub affiche alors les deux avatars sur le commit.
+C'est exactement ce que fait un relecteur en entreprise. Répondez aux questions que l'on vous pose de la même façon.
 
 ## 6. Résoudre un conflit
 
-Un conflit arrive si deux personnes ont modifié **les mêmes lignes** d'un même fichier (par exemple `JOURNAL.md`, ou `main.c` au jour 5). Git ne sait pas qui a raison : c'est à vous de choisir.
+Un conflit arrive si deux personnes ont modifié **les mêmes lignes** d'un même fichier. Comme chacun a ses fichiers, cela ne devrait pas arriver… sauf si quelqu'un a commité par erreur un essai dans `main.c` ou dans le fichier d'un autre. Git ne sait pas qui a raison : c'est à vous de choisir.
 
 1. Au *pull*, CLion affiche la liste des fichiers en conflit. Cliquez sur **Merge…**
 2. Trois colonnes s'affichent : **vos** modifications à gauche, le **résultat** au milieu, **les leurs** à droite.
@@ -105,7 +97,7 @@ Un conflit arrive si deux personnes ont modifié **les mêmes lignes** d'un mêm
 - Tout en bas, le **BILAN** liste les fichiers de tests : ✅ ou ❌.
 - Remontez pour lire le détail d'un ❌ : le nom du test et la ligne en cause.
 
-Une pastille rouge est normale pendant le projet : seuls les tests des jours terminés doivent passer. **À la fin du jour 5, tout doit être vert.**
+Une pastille rouge est normale pendant le projet : seuls les tests des jours terminés doivent passer. **À la fin du jour 5, tout doit être vert.** Les tests sont rangés par jour : vous pouvez vérifier sur GitHub que les fonctions dont vous dépendez sont terminées.
 
 ## 8. Antisèche en ligne de commande
 

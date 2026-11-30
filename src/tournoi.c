@@ -1,12 +1,12 @@
 /*
- * tournoi.c — Fichier du BINÔME A (jours 4 et 5).
+ * tournoi.c — Fichier de B2 (jours 1, 3, 4 et 5).
  * Les tests sont dans tests/test_tournoi.c.
  */
 #include <stdlib.h>
 #include "tournoi.h"
 #include "combat.h"
 
-/* ===================== TODO(etudiant) — Jour 4 — Binôme A =====================
+/* ===================== TODO(etudiant) — Jour 1 — B2 =====================
  * But       : préparer la liste de toutes les rencontres d'un tournoi où chaque
  *             participant affronte chacun des autres UNE seule fois.
  * Reçoit    : nbParticipants ; rencontres : tableau assez grand (MODIFIÉ).
@@ -19,50 +19,61 @@
  *             Il faut un troisième compteur : lequel, et à quoi sert-il ?
  * Tests     : testPlanifierQuatre, testPlanifierToutesLesPaires, testPlanifierUnSeul,
  *             testPlanifierHuit
- * ============================================================================== */
+ * ======================================================================== */
 int planifierRencontres(int nbParticipants, Rencontre rencontres[]) {
     (void)nbParticipants; (void)rencontres; /* à supprimer */
     return 0;
 }
 
-/* ===================== TODO(etudiant) — Jour 4 — Binôme A =====================
+/* ===================== TODO(etudiant) — Jour 3 — B2 =====================
+ * But       : remettre un combattant en pleine forme avant un nouveau combat du tournoi.
+ * Reçoit    : pCombattant (MODIFIÉ).
+ * Effet     : PV au maximum, NB_POTIONS_DEPART potions, plus en défense.
+ *             ATTENTION : son nombre de victoires ne change pas.
+ * Tests     : testRemettreEnForme
+ * ======================================================================== */
+void remettreEnForme(Combattant *pCombattant) {
+    (void)pCombattant; /* à supprimer */
+}
+
+/* ===================== TODO(etudiant) — Jour 4 — B2 =====================
  * But       : jouer toutes les rencontres du tournoi, sans rien afficher.
  * Reçoit    : participants (MODIFIÉS : PV, victoires...) ;
  *             rencontres (MODIFIÉES : le champ vainqueur) ; nbRencontres.
  * Effet     : pour chaque rencontre, dans l'ordre :
- *             1. les deux combattants sont remis en forme (remettreEnForme) ;
- *             2. ils combattent (sans affichage) ;
+ *             1. les deux combattants sont remis en forme (votre fonction du jour 3) ;
+ *             2. ils combattent, sans affichage (combattre, dans combat.c) ;
  *             3. on note dans la rencontre l'INDICE du vainqueur, et on augmente
  *                son nombre de victoires.
  * Pistes    : combattre attend deux ADRESSES de combattants : comment obtenir l'adresse de
  *             la case n° i d'un tableau ? combattre renvoie 1 ou 2 : comment en déduire
  *             l'indice du vainqueur en une ligne ?
  * Tests     : testTournoiToutesLesRencontresJouees, testTournoiTotalDesVictoires,
- *             testTournoiVictoiresCoherentes
- * ============================================================================== */
+ *             testTournoiVictoiresCoherentes, testTournoiRemiseEnForme
+ * ======================================================================== */
 void jouerTournoi(Combattant participants[], Rencontre rencontres[], int nbRencontres) {
     (void)participants; (void)rencontres; (void)nbRencontres; /* à supprimer */
 }
 
-/* ===================== TODO(etudiant) — Jour 5 — Binôme A =====================
+/* ===================== TODO(etudiant) — Jour 5 — B2 =====================
  * But       : créer le tableau des rencontres du grand tournoi, dont la taille n'est connue
  *             qu'à l'exécution (allocation dynamique).
  * Reçoit    : nbParticipants ;
  *             pNbRencontres : adresse d'un entier de l'appelant (MODIFIÉ), où l'on écrit
  *             le nombre de rencontres créées.
  * Effet     : calcule le nombre de rencontres, réserve le tableau avec malloc, puis le
- *             remplit (votre fonction planifierRencontres fait ça très bien).
+ *             remplit (votre fonction du jour 1 fait ça très bien).
  * Renvoie   : l'adresse du tableau. Si nbParticipants < 2 ou si malloc échoue : NULL, et
  *             *pNbRencontres vaut 0. C'est l'APPELANT qui devra libérer ce tableau avec free.
  * Exemples  : 1000 participants -> tableau de 499500 rencontres, *pNbRencontres = 499500
  *             1 participant     -> NULL, *pNbRencontres = 0
- * Pistes    : Lisez d'abord experiences/experience3_malloc.c.
+ * Pistes    : Relisez d'abord experiences/experience3_malloc.c (jour 4).
  *             planifierRencontres attend un « Rencontre rencontres[] » et vous avez un
  *             « Rencontre * » : est-ce un problème ? Pourquoi ?
  *             Pourquoi le nombre de rencontres passe-t-il par un pointeur, et pas par return ?
  * Tests     : testCreerRencontresInvalide, testCreerRencontresRemplies,
  *             testCreerRencontresBeaucoup
- * ============================================================================== */
+ * ======================================================================== */
 Rencontre *creerRencontres(int nbParticipants, int *pNbRencontres) {
     (void)nbParticipants; (void)pNbRencontres; /* à supprimer */
     return NULL;

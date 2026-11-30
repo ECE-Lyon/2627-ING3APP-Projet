@@ -51,5 +51,6 @@
 
 /* ---------- Grand tournoi (jour 5 : allocation dynamique) ---------- */
 #define NB_MAX_GRAND_TOURNOI 3000 /* limite de la saisie, pour que le tournoi dure quelques secondes */
+#define NB_FINALISTES        4   /* les 4 meilleurs du grand tournoi disputent une finale */
 
 #endif

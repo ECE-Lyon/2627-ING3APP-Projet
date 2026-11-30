@@ -1,6 +1,6 @@
 /*
  * hasard.h — Tirages aléatoires et calcul des dégâts.
- * Fichier du BINÔME B (jour 1).
+ * Fichier de B1 (jour 1).
  */
 #ifndef HASARD_H
 #define HASARD_H

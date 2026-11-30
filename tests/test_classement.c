@@ -1,6 +1,5 @@
 /*
- * test_classement.c — Tests de src/classement.c (binôme B, jour 4).
- * afficherClassement n'est pas testée ici : vérifiez-la avec le mode Tournoi du jeu.
+ * test_classement.c — Tests de src/classement.c (B2, jour 2).
  */
 #include <string.h>
 #include "mini_test.h"
@@ -92,7 +91,7 @@ static void testTriDeplaceLesStructuresEntieres(void) {
 }
 
 int main(void) {
-    printf("--- Jour 4 ---\n");
+    printf("--- Jour 2 ---\n");
     LANCER_TEST(testTriVictoiresDecroissantes);
     LANCER_TEST(testTriEgaliteAlphabetique);
     LANCER_TEST(testTriDejaTrie);

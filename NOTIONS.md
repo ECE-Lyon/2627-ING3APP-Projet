@@ -25,12 +25,12 @@ Elles apparaissent dans le code fourni ou dans les pistes des `TODO`. Vous devez
 |---|---|---|
 | L'opérateur `->` | Jour 1 | `pCombattant->pv` est un raccourci pour `(*pCombattant).pv`. |
 | `const` sur un paramètre | Jour 1 | `const char nom[]` : « cette fonction ne modifie pas le nom ». |
-| Formats de `printf` : `%-12s`, `%3d` | Jour 1 | Largeur fixe, pour aligner l'affichage. |
-| Affectation d'une structure entière | Jour 4 | `Combattant temporaire = participants[i];` copie tous les champs d'un coup. |
+| Formats de `printf` : `%-12s`, `%3d` | Code fourni | Largeur fixe, pour aligner l'affichage (`afficherCombattant`, `afficherClassement`). |
+| Affectation d'une structure entière | Jours 2 et 5 | `Combattant temporaire = participants[i];` copie tous les champs d'un coup. |
 | Tableau 2D de caractères | Jour 3 | Un tableau de chaînes : `syllabes[2]` est la chaîne `"bul"`. |
 | Pointeur vers une structure que l'on échange | Jour 3 | Échanger deux adresses plutôt que deux structures. |
-| `malloc`, `free`, `sizeof`, `NULL` | Jour 5 | Voir [docs/jour-5.md](docs/jour-5.md) et `experiences/`. |
-| `long`, `%p`, `fflush(stdout)` | Jour 5 | Uniquement dans les programmes fournis de `experiences/`, expliqués en commentaire. |
+| `malloc`, `free`, `sizeof`, `NULL` | Jours 4 et 5 | Voir [docs/jour-4.md](docs/jour-4.md) et `experiences/`. |
+| `long`, `%p`, `fflush(stdout)` | Jour 4 | Uniquement dans les programmes fournis de `experiences/`, expliqués en commentaire. |
 
 ## ❌ Hors programme : ne pas utiliser
 

@@ -1,5 +1,5 @@
 /*
- * test_strategie.c — Tests de src/strategie.c (binôme B, jour 2).
+ * test_strategie.c — Tests de src/strategie.c (B1, jour 2).
  * choisirActionJoueur n'est pas testée ici : elle lit le clavier. Testez-la en jouant.
  */
 #include <string.h>
@@ -84,24 +84,6 @@ static void testIaSeProtegeParfois(void) {
     VERIFIER_EGAL_INT(compterChoix(moi, adversaire, ACTION_POTION), 0);
 }
 
-static void testTexteActions(void) {
-    char texte[20];
-
-    texteAction(ACTION_ATTAQUE, texte);
-    VERIFIER(strcmp(texte, "attaque") == 0, "ACTION_ATTAQUE -> \"attaque\"");
-    texteAction(ACTION_DEFENSE, texte);
-    VERIFIER(strcmp(texte, "se protege") == 0, "ACTION_DEFENSE -> \"se protege\"");
-    texteAction(ACTION_POTION, texte);
-    VERIFIER(strcmp(texte, "boit une potion") == 0, "ACTION_POTION -> \"boit une potion\"");
-}
-
-static void testTexteActionInconnue(void) {
-    char texte[20];
-
-    texteAction(42, texte);
-    VERIFIER(strcmp(texte, "hesite") == 0, "action inconnue -> \"hesite\"");
-}
-
 int main(void) {
     printf("--- Jour 2 ---\n");
     LANCER_TEST(testIaAcheveAdversaire);
@@ -110,7 +92,5 @@ int main(void) {
     LANCER_TEST(testIaSeuilAvecPvMax120);
     LANCER_TEST(testIaSansPotion);
     LANCER_TEST(testIaSeProtegeParfois);
-    LANCER_TEST(testTexteActions);
-    LANCER_TEST(testTexteActionInconnue);
     return BILAN_TESTS();
 }

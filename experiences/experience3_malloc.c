@@ -1,5 +1,5 @@
 /*
- * Expérience 3 (jour 5) — La solution : l'allocation dynamique avec malloc et free.
+ * Expérience 3 (jour 4) — La solution : l'allocation dynamique avec malloc et free.
  *
  * Programme fourni, indépendant du jeu : c'est l'EXEMPLE à lire attentivement avant
  * d'écrire vos fonctions du jour 5. Configuration CLion : « experience3_malloc ».

@@ -1,8 +1,8 @@
 /*
- * Expérience 1 (jour 5) — Un tableau automatique trop grand.
+ * Expérience 1 (jour 4) — Un tableau automatique trop grand.
  *
  * Programme fourni, indépendant du jeu. Lancez-le avec la configuration CLion
- * « experience1_pile », puis suivez les consignes de docs/jour-5.md.
+ * « experience1_pile », puis suivez les consignes de docs/jour-4.md.
  *
  * Rappel : un tableau automatique (déclaré dans une fonction) est rangé dans la PILE,
  * une zone de mémoire réservée au programme pour ses variables locales. Elle est PETITE :

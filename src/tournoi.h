@@ -1,6 +1,6 @@
 /*
  * tournoi.h — Organisation d'un tournoi : chaque participant affronte tous les autres.
- * Fichier du BINÔME A (jours 4 et 5).
+ * Fichier de B2 (jours 1, 3, 4 et 5).
  */
 #ifndef TOURNOI_H
 #define TOURNOI_H
@@ -13,8 +13,13 @@ typedef struct {
     int vainqueur;   /* case du vainqueur (indice1 ou indice2), -1 tant que non jouée */
 } Rencontre;
 
-/* ---------- Jour 4 ---------- */
+/* ---------- Jour 1 ---------- */
 int planifierRencontres(int nbParticipants, Rencontre rencontres[]);
+
+/* ---------- Jour 3 ---------- */
+void remettreEnForme(Combattant *pCombattant);
+
+/* ---------- Jour 4 ---------- */
 void jouerTournoi(Combattant participants[], Rencontre rencontres[], int nbRencontres);
 
 /* ---------- Jour 5 ---------- */

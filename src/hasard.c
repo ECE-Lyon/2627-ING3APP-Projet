@@ -1,5 +1,5 @@
 /*
- * hasard.c — Fichier du BINÔME B (jour 1).
+ * hasard.c — Fichier de B1 (jour 1).
  *
  * Rappel : rand() renvoie un entier au hasard entre 0 et RAND_MAX (au moins 32767).
  * srand(time(NULL)) est appelé UNE SEULE FOIS, dans main.c : n'appelez jamais srand ici.
@@ -9,7 +9,7 @@
 #include "hasard.h"
 #include "parametres.h"
 
-/* ===================== TODO(etudiant) — Jour 1 — Binôme B =====================
+/* ===================== TODO(etudiant) — Jour 1 — B1 =====================
  * But       : tirer un entier au hasard entre min et max, BORNES INCLUSES.
  * Reçoit    : min <= max.
  * Renvoie   : l'entier tiré. Chaque valeur doit pouvoir sortir.
@@ -19,13 +19,13 @@
  *             possibles entre min et max inclus ?
  * Tests     : testTirerEntreResteDansLesBornes, testTirerEntreAtteintLesBornes,
  *             testTirerEntreUneSeuleValeur, testTirerEntreNegatifs
- * ============================================================================== */
+ * ======================================================================== */
 int tirerEntre(int min, int max) {
     (void)max; /* à supprimer */
     return min;
 }
 
-/* ===================== TODO(etudiant) — Jour 1 — Binôme B =====================
+/* ===================== TODO(etudiant) — Jour 1 — B1 =====================
  * But       : renvoyer « vrai » avec une certaine probabilité.
  * Reçoit    : pourcentage, entre 0 et 100.
  * Renvoie   : 1 dans pourcentage % des cas, 0 sinon.
@@ -34,26 +34,26 @@ int tirerEntre(int min, int max) {
  * Pistes    : Tirez un nombre entre 1 et 100 avec la fonction précédente.
  *             Pour quelles valeurs du tirage doit-on répondre 1 ?
  * Tests     : testPourcentageZero, testPourcentageCent, testPourcentageTrente
- * ============================================================================== */
+ * ======================================================================== */
 int tirerPourcentage(int pourcentage) {
     (void)pourcentage; /* à supprimer */
     return 0;
 }
 
-/* ===================== TODO(etudiant) — Jour 1 — Binôme B =====================
+/* ===================== TODO(etudiant) — Jour 1 — B1 =====================
  * But       : dégâts « de base » d'un coup, sans hasard.
  * Reçoit    : attaque de celui qui frappe, defense de celui qui est frappé.
  * Renvoie   : attaque - defense / 2 (division entière), mais AU MOINS 1 :
  *             un coup fait toujours un peu mal.
  * Exemples  : (20, 10) -> 15 ; (20, 11) -> 15 ; (10, 30) -> 1 (et pas -5)
  * Tests     : testDegatsDeBaseNormal, testDegatsDeBaseDivisionEntiere, testDegatsDeBaseMinimum
- * ============================================================================== */
+ * ======================================================================== */
 int calculerDegatsDeBase(int attaque, int defense) {
     (void)attaque; (void)defense; /* à supprimer */
     return 0;
 }
 
-/* ===================== TODO(etudiant) — Jour 1 — Binôme B =====================
+/* ===================== TODO(etudiant) — Jour 1 — B1 =====================
  * But       : dégâts réels d'un coup, avec une part de hasard.
  * Reçoit    : attaque, defense (comme ci-dessus).
  * Renvoie   : 1. les dégâts de base, multipliés par un pourcentage tiré entre VARIATION_MIN
@@ -65,7 +65,7 @@ int calculerDegatsDeBase(int attaque, int defense) {
  * Pistes    : Réutilisez les trois fonctions précédentes.
  *             Pourquoi 15 * 80 / 100 ne donne-t-il pas le même résultat que 15 * (80 / 100) ?
  * Tests     : testDegatsDansLesBornes, testDegatsJamaisNuls, testDegatsCritiquesFrequence
- * ============================================================================== */
+ * ======================================================================== */
 int calculerDegats(int attaque, int defense) {
     (void)attaque; (void)defense; /* à supprimer */
     return 0;

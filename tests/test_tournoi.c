@@ -1,5 +1,5 @@
 /*
- * test_tournoi.c — Tests de src/tournoi.c (binôme A, jours 4 et 5).
+ * test_tournoi.c — Tests de src/tournoi.c (B2, jours 1, 3, 4 et 5).
  */
 #include <stdlib.h>
 #include <string.h>
@@ -30,7 +30,7 @@ static void verifierRencontre(Rencontre rencontre, int indice1, int indice2) {
     VERIFIER_EGAL_INT(rencontre.vainqueur, -1);
 }
 
-/* ============================== Jour 4 ============================== */
+/* ============================== Jour 1 ============================== */
 
 static void testPlanifierQuatre(void) {
     Rencontre rencontres[NB_MAX_RENCONTRES];
@@ -92,6 +92,23 @@ static void testPlanifierHuit(void) {
         verifierRencontre(rencontres[27], 6, 7);
     }
 }
+
+/* ============================== Jour 3 ============================== */
+
+static void testRemettreEnForme(void) {
+    Combattant c = fabriquer(3, 110, 20, 10);
+
+    c.potions = 0;
+    c.enDefense = 1;
+    c.victoires = 4;
+    remettreEnForme(&c);
+    VERIFIER_EGAL_INT(c.pv, 110);
+    VERIFIER_EGAL_INT(c.potions, NB_POTIONS_DEPART);
+    VERIFIER_EGAL_INT(c.enDefense, 0);
+    VERIFIER_EGAL_INT(c.victoires, 4);
+}
+
+/* ============================== Jour 4 ============================== */
 
 /* Prépare un petit tournoi de NB_PARTICIPANTS_TEST combattants. */
 static int preparerTournoi(Combattant participants[], Rencontre rencontres[]) {
@@ -207,11 +224,14 @@ static void testCreerRencontresBeaucoup(void) {
 }
 
 int main(void) {
-    printf("--- Jour 4 ---\n");
+    printf("--- Jour 1 ---\n");
     LANCER_TEST(testPlanifierQuatre);
     LANCER_TEST(testPlanifierToutesLesPaires);
     LANCER_TEST(testPlanifierUnSeul);
     LANCER_TEST(testPlanifierHuit);
+    printf("--- Jour 3 ---\n");
+    LANCER_TEST(testRemettreEnForme);
+    printf("--- Jour 4 ---\n");
     LANCER_TEST(testTournoiToutesLesRencontresJouees);
     LANCER_TEST(testTournoiTotalDesVictoires);
     LANCER_TEST(testTournoiVictoiresCoherentes);

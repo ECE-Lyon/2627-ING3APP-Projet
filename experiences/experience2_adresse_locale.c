@@ -1,8 +1,8 @@
 /*
- * Expérience 2 (jour 5) — Une fonction ne peut pas renvoyer son tableau automatique.
+ * Expérience 2 (jour 4) — Une fonction ne peut pas renvoyer son tableau automatique.
  *
  * Programme fourni, indépendant du jeu. Lancez-le avec la configuration CLion
- * « experience2_adresse_locale », puis suivez les consignes de docs/jour-5.md.
+ * « experience2_adresse_locale », puis suivez les consignes de docs/jour-4.md.
  *
  * Le format %p de printf affiche une adresse (en hexadécimal) ; on lui donne l'adresse
  * convertie en (void *), le type « adresse de n'importe quoi ».

@@ -1,5 +1,5 @@
 /*
- * test_hasard.c — Tests de src/hasard.c (binôme B, jour 1).
+ * test_hasard.c — Tests de src/hasard.c (B1, jour 1).
  *
  * Comment tester du hasard ? On ne peut pas prévoir UN tirage, mais on peut en faire
  * des milliers et vérifier qu'ils respectent les règles : jamais hors des bornes,
